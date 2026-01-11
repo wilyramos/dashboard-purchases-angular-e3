@@ -1,0 +1,42 @@
+.purchase-requests-container {
+  padding: 20px;
+  background: #f8fafc;
+  font-family: 'Inter', sans-serif;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.totals {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.totals span {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.totals .pending { background: #fef3c7; }
+.totals .approved { background: #dcfce7; }
+.totals .rejected { background: #fee2e2; }
+
+app-purchase-request-filter,
+app-purchase-request-list {
+  display: block;
+  margin-bottom: 16px;
+}
+
+app-purchase-request-list {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+}

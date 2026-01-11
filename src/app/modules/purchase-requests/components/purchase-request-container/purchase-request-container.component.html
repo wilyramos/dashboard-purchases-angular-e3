@@ -1,0 +1,36 @@
+<section class="purchase-requests-container">
+
+  <h2 class="dashboard-title">Dashboard de Solicitudes de Compra</h2>
+
+  <ng-container *ngIf="totals$ | async as totals">
+    <div class="totals">
+      <span class="total pending">
+        Pendiente: <strong>S/ {{ totals['PENDING'] || 0 }}</strong>
+      </span>
+
+      <span class="total approved">
+        Aprobado: <strong>S/ {{ totals['APPROVED'] || 0 }}</strong>
+      </span>
+
+      <span class="total rejected">
+        Rechazado: <strong>S/ {{ totals['REJECTED'] || 0 }}</strong>
+      </span>
+    </div>
+  </ng-container>
+
+  <h3></h3>
+
+  <app-purchase-request-filter
+    class="filter-section"
+    (filterChange)="onFilterChange($event)">
+  </app-purchase-request-filter>
+
+  <ng-container *ngIf="filteredRequests$ | async as requests">
+    <app-purchase-request-list
+      class="list-section"
+      [requests]="requests"
+      (statusChange)="onStatusChange($event)">
+    </app-purchase-request-list>
+  </ng-container>
+
+</section>
